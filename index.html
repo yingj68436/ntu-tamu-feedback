@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTU–TAMU 出訪交流心得</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal and warm, a university office collecting students' reflections
+   IDEA: a newsroom submission desk whose copy turns into a printed feature spread
+   PICTURE: the form itself in one calm column; the report is a newspaper feature with photos
+   COLOUR and TYPE: white paper, ink, Aggie maroon as the one strong colour; Noto Sans TC for the desk, Noto Serif TC for the story
+   LAYOUT: maroon masthead band, sticky tabs, 760px form column, 700px article */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131113);--ink:light-dark(#1c1718,#eee8e9);--mut:light-dark(#6b6264,#aaa1a3);--line:light-dark(#e5dfe0,#342e31);--soft:light-dark(#f7f4f4,#1e1a1c);--mar:light-dark(#6b1020,#ec9fab);--band:#5a0b19;--ok:light-dark(#2d6a39,#8fd19c);--warn:light-dark(#9b4600,#f2b277)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.mast{background:var(--band);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 26px}
+.mast .in{max-width:760px;margin:auto}
+.mast small{opacity:.8;font-size:14px}
+.mast h1{font:900 clamp(30px,5vw,44px)/1.1 "Noto Serif TC",serif;margin:6px 0 10px;text-wrap:balance}
+.mast p{margin:0;opacity:.9;max-width:60ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .in{max-width:760px;margin:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:0 max(5vw,16px) 0 max(calc(5vw - 12px),4px)}
+.tabs a{color:var(--mut);text-decoration:none;padding:12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-weight:500}
+.tabs a.on{color:var(--mar);border-color:var(--mar)}
+.tabs a[hidden]{display:none}
+#st{margin-inline-start:auto;font-size:13px;color:var(--mut);padding:8px 0}
+main{padding:28px max(5vw,16px) 80px}
+.col{max-width:760px;margin:auto}
+.view[hidden]{display:none}
+.card{border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,26px);margin-bottom:22px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid .full{grid-column:1/-1}
+label.f{display:block;font-weight:500;font-size:15px}
+label.f span{color:var(--mar)}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;min-height:44px}
+textarea{resize:vertical;line-height:1.75;min-height:200px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.add:focus-within{outline:3px solid color-mix(in srgb,var(--mar) 55%,transparent);outline-offset:2px}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.jump button{font:inherit;font-size:14px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.sech{font:700 24px/1.3 "Noto Serif TC",serif;margin:40px 0 6px;display:flex;gap:12px;align-items:baseline}
+.secn{color:var(--mar)}
+.note{color:var(--mut);margin:0 0 14px;font-size:15px}
+.q{margin-top:18px}
+.qt{display:flex;gap:10px;font-weight:500;line-height:1.6}
+.qt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mar);color:var(--bg);display:grid;place-items:center;font-size:14px;margin-top:-1px}
+.qm{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.cnt.ok{color:var(--ok)}.cnt.low,.cnt.high{color:var(--warn)}
+.photos{display:grid;gap:12px;margin-top:12px}
+.ph{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px}
+.phi{position:relative;aspect-ratio:4/3;background:var(--line);border-radius:6px;overflow:hidden}
+.phi img{width:100%;height:100%;object-fit:cover;display:block}
+.spin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:13px}
+.phc input{margin-top:0}
+.pha{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.btn,.pha button{font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.pha button:disabled{opacity:.4;cursor:default}
+.add{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1px dashed var(--mar);color:var(--mar);border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
+.add input{position:absolute;opacity:0;width:1px;height:1px}
+.btn.pri{background:var(--mar);border-color:var(--mar);color:var(--bg);font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.warn{border:1px solid var(--warn);border-radius:8px;padding:14px 16px;margin-top:16px;color:var(--ink);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}
+.warn[hidden]{display:none}
+.banner{border-radius:8px;padding:14px 16px;margin-bottom:22px;background:var(--soft);border:1px solid var(--line)}
+.banner.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.on{opacity:1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n{text-align:end;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.sub{color:var(--ok);border-color:var(--ok)}
+.empty{color:var(--mut);padding:24px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:40px;cursor:pointer}
+.seg button.on{background:var(--mar);color:var(--bg);font-weight:700}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:40px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--mar)}
+.qs{border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.qs summary{cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.6}
+.qs summary b{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--mar);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.qs .meta{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.qs ul{list-style:none;margin:0;padding:0 16px 8px}
+.qs li{border-top:1px solid var(--line);padding:12px 0}
+.who{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-weight:700}
+.who span{font-weight:400;font-size:13px;color:var(--mut)}
+.ex{margin:6px 0 0;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+li.open .ex{display:block}
+.ex.none{color:var(--mut)}
+.more{font:inherit;font-size:13px;background:none;border:0;color:var(--mar);padding:6px 0;cursor:pointer;min-height:32px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.lock{max-width:420px;margin:40px auto}
+.lock input{margin-bottom:12px}
+@media print{.mast,.tabs,.noprint,#ad-list,.toast{display:none!important}main{padding:0}body{background:#fff;color:#000}.rp{max-width:none}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="in">
+<small>國立臺灣大學社會科學院 × Texas A&amp;M University</small>
+<h1>NTU–TAMU 出訪交流心得</h1>
+<p>每題約 300–500 字，第 1–8 題可加入照片與照片說明。</p>
+</div></header>
+<nav class="tabs noprint"><div class="in">
+<a href="#form" data-v="form">填寫心得</a>
+<a href="#admin" data-v="admin" hidden>收件管理</a>
+<span id="st" aria-live="polite"></span>
+</div></nav>
+<main>
+<div class="col view" id="v-form">
+<div class="banner good" id="done" hidden></div>
+<div class="warn" id="cfg" hidden><p style="margin:0">這個頁面還沒設定收件網址（SCRIPT_URL），目前只能在本機暫存，無法提交。</p></div>
+<form id="f" autocomplete="off">
+<div class="card"><div class="grid">
+<label class="f">學生姓名 <span>*</span><input type="text" data-f="name" id="i-name"></label>
+<label class="f">所屬系所 <span>*</span><input type="text" data-f="dept" id="i-dept" placeholder="例：政治學系"></label>
+<label class="f">學制 <span>*</span><select data-f="program" id="i-program"><option value="">請選擇</option><option>學士班</option><option>碩士班</option><option>博士班</option><option>碩士在職專班</option><option>其他</option></select></label>
+<label class="f full">用一句話總結這次行程 <span>*</span><input type="text" data-f="headline" id="i-headline" placeholder="例：在德州的十天，讓我從別人的眼中重新認識臺灣"></label>
+</div><p class="hint">打字時內容會自動暫存在這台裝置的瀏覽器裡。請用同一台電腦、同一個瀏覽器回來繼續寫，寫完再按頁面最下方的「提交心得」。</p></div>
+<div class="jump" id="jump"></div>
+<div id="qs"></div>
+<div class="actions">
+<button type="button" class="btn pri" id="b-sub">提交心得</button>
+<button type="button" class="btn" id="b-save">暫存</button>
+<span class="hint" style="margin:0">暫存的內容可以之後回來繼續寫，尚未算正式提交。</span>
+</div>
+<div class="warn" id="warn" hidden><p id="warn-t" style="margin:0"></p><div class="actions" style="margin-top:12px"><button type="button" class="btn pri" id="b-force">仍要提交</button><button type="button" class="btn" id="b-back">回去修改</button></div></div>
+</form>
+</div>
+<div class="col view" id="v-admin" hidden>
+<div class="lock card" id="ad-lock">
+<h2 style="margin:0 0 6px;font:700 22px/1.3 'Noto Serif TC',serif">收件管理</h2>
+<p class="hint" style="margin:0 0 14px">請輸入在 Apps Script 裡設定的管理密碼。</p>
+<form id="ad-login"><input type="password" id="ad-key" autocomplete="current-password" aria-label="管理密碼" style="width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;margin-bottom:12px"><button class="btn pri" type="submit">進入後台</button></form>
+<p class="hint" id="ad-err" style="color:var(--warn)"></p>
+</div>
+<div id="ad-main" hidden>
+<div id="ad-list">
+<div class="actions" style="margin:0 0 18px;justify-content:space-between"><h2 style="margin:0;font:700 24px/1.3 'Noto Serif TC',serif" id="ad-h">收件清單</h2><div class="actions" style="margin:0"><button type="button" class="btn" id="b-reload">重新整理</button><button type="button" class="btn" id="b-csv">匯出 CSV</button></div></div>
+<div class="actions" style="margin:0 0 18px"><div class="seg" id="ad-mode" role="group" aria-label="檢視方式"><button type="button" data-mode="stu" class="on">依學生</button><button type="button" data-mode="q">問題摘要</button></div><label class="chk"><input type="checkbox" id="ad-only"> 只看已提交</label></div>
+<div id="ad-t"></div>
+</div>
+<div id="ad-one" hidden>
+<div class="actions noprint" style="margin:0 0 26px"><button type="button" class="btn" id="b-adback">← 回收件清單</button><button type="button" class="btn" id="b-print">列印／存成 PDF</button><button type="button" class="btn" id="b-addl">下載這篇報導（HTML）</button></div>
+<div id="ad-rp"></div>
+</div>
+</div>
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== 設定：把 Apps Script 部署後拿到的網址貼在這裡 ===== */
+const SCRIPT_URL = '';
+/* ========================================================== */
+{
+const SECTIONS=[
+{n:'壹',t:'研討會參與心得',qs:['本次參與的研討會中，哪一場次或哪個主題讓你印象最深刻？為什麼？講者分享了哪些值得注意的觀點？','透過本次研討會，你對臺灣與美國（或德州）之間的合作關係有什麼新的認識？','研討會中有哪些議題與你的科系專業或個人興趣相關？這次參與是否讓你對相關議題有不同的想法或新的認識？']},
+{n:'貳',t:'跨文化與學術交流',qs:['與 TAMU 師生交流的過程中，對方最關心或最感興趣的臺灣議題是什麼？有沒有讓你印象深刻的對話或互動？','你認為美國大學的學習環境、課堂互動或學生生活，與臺灣有哪些不同？','這次交流是否改變了你對美國社會、臺美關係或國際交流的某些看法？']},
+{n:'參',t:'在地文化與生活觀察',qs:['在德州校園、城市及當地活動中，有哪些文化或生活經驗讓你印象深刻？你對德州或美國社會有什麼新的認識？','這次出訪前後，你對美國或臺美交流的看法有什麼改變？']},
+{n:'肆',t:'未來 NTU–TAMU 交流建議',noPhotos:true,note:'明年度 TAMU 學生預計來臺灣進行交流，請根據這次的出訪經驗提供以下建議。',qs:['如果要向 TAMU 學生介紹臺灣，你會推薦哪些文化體驗、特色景點或在地活動？為什麼？','你認為有哪些臺灣議題或社會現象值得向美國學生介紹？','如果要安排 TAMU 學生參與臺大社科院的課程或學術活動，你會推薦哪些主題或活動？','如果由你設計一場 NTU 與 TAMU 學生交流活動，你會選擇什麼主題？希望透過什麼形式進行？']}];
+let no=0;SECTIONS.forEach(s=>{s.items=s.qs.map(t=>{no++;return{id:'q'+no,no,t}})});
+const QLIST=SECTIONS.flatMap(s=>s.items);
+const MIN=300,MAX=500,LS='ntu-tamu-draft-v2',LSID='ntu-tamu-id';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnt=t=>String(t||'').replace(/\s/g,'').length;
+const fmt=ts=>ts?new Date(ts).toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const hm=()=>new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+function blank(){const a={};QLIST.forEach(q=>a[q.id]={text:'',photos:[]});return{name:'',dept:'',program:'',headline:'',answers:a,status:'draft',submittedAt:0,updatedAt:0}}
+function clean(o){const s=blank();if(!o||typeof o!=='object')return s;['name','dept','program','headline','status','id'].forEach(k=>{if(typeof o[k]==='string')s[k]=o[k]});s.submittedAt=+o.submittedAt||0;s.updatedAt=+o.updatedAt||0;
+ QLIST.forEach(q=>{const a=o.answers&&o.answers[q.id];if(a){s.answers[q.id].text=typeof a.text==='string'?a.text:'';s.answers[q.id].photos=Array.isArray(a.photos)?a.photos.filter(p=>p&&typeof p.id==='string').map(p=>({id:p.id,cap:typeof p.cap==='string'?p.cap:''})):[]}});return s}
+const toastEl=$('#toast');let toastT=0;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),3600)}
+function setStatus(m){$('#st').textContent=m}
+const HAS=!!SCRIPT_URL;
+async function post(obj){const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)});const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j}
+
+/* ---------- report ---------- */
+const REPORT_CSS=`.rp{max-width:700px;margin:0 auto;font-family:"Noto Serif TC",serif;color:var(--ink)}
+.rp-mast{border-top:4px solid var(--mar);border-bottom:1px solid var(--line);padding:18px 0 22px;margin-bottom:10px}
+.rp-kick{font:500 14px/1.4 "Noto Sans TC",sans-serif;color:var(--mar)}
+.rp h1{font:900 clamp(30px,5.4vw,46px)/1.15 "Noto Serif TC",serif;margin:10px 0 14px;text-wrap:balance}
+.rp-by{font:15px/1.6 "Noto Sans TC",sans-serif;color:var(--mut);margin:0}
+.rp-by b{color:var(--ink);font-weight:700}
+.rp-sec h2{font:700 13px/1.4 "Noto Sans TC",sans-serif;color:var(--mar);margin:44px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.rp-q h3{font:700 20px/1.5 "Noto Serif TC",serif;margin:22px 0 10px;text-wrap:balance}
+.rp-q p{font-size:17.5px;line-height:1.95;margin:0 0 1em;text-align:justify}
+.rp-sec:first-of-type .rp-q:first-of-type p:first-of-type::first-letter{float:left;font-size:3.3em;line-height:1;margin:.04em .1em 0 0;color:var(--mar);font-weight:900}
+.rp-figs{display:grid;gap:16px;margin:22px 0 28px}
+.rp-figs.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rp-figs.multi figure:last-child:nth-child(odd){grid-column:1/-1}
+.rp figure{margin:0;break-inside:avoid}
+.rp figure img{display:block;width:100%;height:auto;border-radius:3px;background:var(--soft)}
+.rp-figs.multi img{aspect-ratio:4/3;object-fit:cover}
+.rp-figs.multi figure:last-child:nth-child(odd) img{aspect-ratio:auto}
+.rp figcaption{font:14px/1.6 "Noto Sans TC",sans-serif;color:var(--mut);margin-top:8px}
+.rp-end{font:13px/1.6 "Noto Sans TC",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:40px;padding-top:14px}
+@media(max-width:600px){.rp-figs.multi{grid-template-columns:minmax(0,1fr)}.rp-figs.multi img{aspect-ratio:auto}}`;
+{const st=document.createElement('style');st.textContent=REPORT_CSS;document.head.appendChild(st)}
+const driveSrc=p=>p.local||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1600');
+function buildReport(s,srcFn){
+ const head=s.headline.trim()||'NTU–TAMU 出訪交流心得';
+ const by=[s.name&&`文／<b>${esc(s.name)}</b>`,esc(s.dept),esc(s.program)].filter(Boolean).join('　|　');
+ const secs=SECTIONS.map(sec=>{
+  const qs=sec.items.map(q=>{const a=s.answers[q.id];const ps=a.photos.filter(p=>p.id||p.local);
+   if(!a.text.trim()&&!ps.length)return'';
+   const paras=a.text.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+   const figs=ps.length?`<div class="rp-figs${ps.length>1?' multi':''}">${ps.map(p=>`<figure><img src="${esc(srcFn(p))}" alt="${esc(p.cap)}" referrerpolicy="no-referrer">${p.cap.trim()?`<figcaption>${esc(p.cap)}</figcaption>`:''}</figure>`).join('')}</div>`:'';
+   return`<div class="rp-q"><h3>${esc(q.t)}</h3>${paras}${figs}</div>`}).join('');
+  return qs?`<section class="rp-sec"><h2>${sec.n}・${sec.t}</h2>${qs}</section>`:''}).join('');
+ return`<article class="rp"><header class="rp-mast"><div class="rp-kick">NTU × TAMU 出訪交流特刊</div><h1>${esc(head)}</h1><p class="rp-by">${by||'（未填寫姓名）'}</p></header>${secs||'<p>還沒有內容。</p>'}<p class="rp-end">${s.submittedAt?'提交時間：'+esc(fmt(s.submittedAt)):'尚未提交（暫存中）'}</p></article>`}
+function saveFile(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function downloadReport(s){
+ const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s.headline||'交流心得')} - ${esc(s.name)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{--ink:#1c1718;--mut:#6b6264;--line:#e5dfe0;--soft:#f7f4f4;--mar:#6b1020}body{margin:0;background:#fff;padding:40px 20px 60px}${REPORT_CSS}@media print{body{padding:0}}</style></head><body>${buildReport(s,driveSrc)}</body></html>`;
+ saveFile(('交流心得報導 '+(s.name||'未具名')).replace(/[\\/:*?"<>|#&']/g,'').trim()+'.html',html,'text/html')}
+
+/* ---------- student form ---------- */
+let state=blank(),uid=lsGet(LSID),syncing=false,syncAgain=false,syncT=0,localT=0,canLocal=true;
+if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)).toLowerCase();lsSet(LSID,uid)}
+$('#jump').innerHTML=SECTIONS.map((s,i)=>`<button type="button" data-jump="${i}">${s.n}・${s.t}</button>`).join('');
+$('#qs').innerHTML=SECTIONS.map((s,si)=>`<section id="sec${si}"><h2 class="sech"><span class="secn">${s.n}</span>${s.t}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.items.map(q=>`<div class="card q"><label class="qt" for="t-${q.id}"><b>${q.no}</b><span>${q.t}</span></label><textarea id="t-${q.id}" data-q="${q.id}" rows="9" placeholder="約 300–500 字"></textarea><div class="qm"><span class="cnt" id="c-${q.id}"></span><span>建議 ${MIN}–${MAX} 字</span></div>${s.noPhotos?'':`<div class="photos" id="p-${q.id}"></div><label class="add"><input type="file" accept="image/*" multiple data-add="${q.id}">＋ 加入照片</label>`}</div>`).join('')}</section>`).join('');
+function count(qid){const n=cnt(state.answers[qid].text),el=$('#c-'+qid);el.textContent=n+' 字';el.className='cnt '+(n===0?'':n<MIN?'low':n>MAX?'high':'ok')}
+function renderPhotos(qid){const box=$('#p-'+qid);if(!box)return;const ps=state.answers[qid].photos;box.innerHTML=ps.map((p,i)=>`<figure class="ph"><div class="phi"><img src="${esc(driveSrc(p))}" alt="" referrerpolicy="no-referrer">${p.pending?'<span class="spin">上傳中…</span>':''}</div><div class="phc"><input type="text" placeholder="照片說明（例：研討會後與 TAMU 師生合影）" value="${esc(p.cap)}" data-cap="${qid}" data-i="${i}" aria-label="第 ${i+1} 張照片說明"><div class="pha"><button type="button" data-mv="${qid}" data-i="${i}" data-d="-1" ${i&&!p.pending?'':'disabled'}>↑ 前移</button><button type="button" data-mv="${qid}" data-i="${i}" data-d="1" ${i<ps.length-1&&!p.pending?'':'disabled'}>↓ 後移</button><button type="button" data-rm="${qid}" data-i="${i}" ${p.pending?'disabled':''}>移除</button></div></div></figure>`).join('')}
+function fillForm(){['name','dept','program','headline'].forEach(k=>$('#i-'+k).value=state[k]);QLIST.forEach(q=>{$('#t-'+q.id).value=state.answers[q.id].text;count(q.id);renderPhotos(q.id)})}
+function entry(){const a={};QLIST.forEach(q=>{const x=state.answers[q.id];a[q.id]={text:x.text,photos:x.photos.filter(p=>p.id&&!p.pending).map(p=>({id:p.id,cap:p.cap}))}});
+ return{name:state.name,dept:state.dept,program:state.program,headline:state.headline,answers:a,status:state.status,submittedAt:state.submittedAt||0,updatedAt:Date.now()}}
+function saveLocal(){canLocal=lsSet(LS,JSON.stringify(entry()));return canLocal}
+function statusText(){return(state.status==='submitted'?'已提交・':'')+'已暫存 '+hm()}
+function changed(){clearTimeout(localT);localT=setTimeout(()=>{setStatus(saveLocal()?statusText():'這個瀏覽器無法暫存')},600);
+ if(HAS){clearTimeout(syncT);syncT=setTimeout(()=>sync(),20000)}}
+async function sync(){if(!HAS)return false;if(syncing){syncAgain=true;return false}clearTimeout(syncT);syncing=true;let ok=false;
+ try{await post({action:'save',id:uid,entry:entry()});ok=true}catch(e){}
+ syncing=false;if(syncAgain){syncAgain=false;return sync()}return ok}
+async function shrinkB64(f){const bm=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
+async function addPhotos(qid,files){
+ if(!HAS){toast('收件網址尚未設定，無法上傳照片');return}
+ const list=state.answers[qid].photos;
+ for(const f of files){if(!f.type.startsWith('image/'))continue;
+  const p={id:null,cap:'',pending:true,local:URL.createObjectURL(f)};list.push(p);renderPhotos(qid);
+  try{const b64=await shrinkB64(f);const r=await post({action:'photo',id:uid,q:qid,data:b64});p.id=r.fileId;p.pending=false}
+  catch(e){list.splice(list.indexOf(p),1);URL.revokeObjectURL(p.local);toast('照片「'+f.name+'」上傳失敗。如果是 HEIC 格式，請先轉成 JPG 再上傳')}
+  renderPhotos(qid);changed()}}
+const form=$('#f');
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.q){state.answers[t.dataset.q].text=t.value;count(t.dataset.q);changed()}
+ else if(t.dataset.cap){const p=state.answers[t.dataset.cap].photos[+t.dataset.i];if(p){p.cap=t.value;changed()}}
+ else if(t.dataset.f){state[t.dataset.f]=t.value;changed()}});
+form.addEventListener('change',e=>{const t=e.target;if(t.dataset.add){addPhotos(t.dataset.add,[...t.files]);t.value=''}});
+form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.jump){$('#sec'+b.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(b.dataset.mv){const l=state.answers[b.dataset.mv].photos,i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];renderPhotos(b.dataset.mv);changed();return}
+ if(b.dataset.rm){state.answers[b.dataset.rm].photos.splice(+b.dataset.i,1);renderPhotos(b.dataset.rm);changed();toast('已移除照片')}});
+function showWarn(msg,canForce){$('#warn-t').textContent=msg;$('#b-force').hidden=!canForce;$('#warn').hidden=false;$('#warn').scrollIntoView({block:'center'})}
+function showDone(now){const d=$('#done');if(state.status!=='submitted'){d.hidden=true;return}
+ d.textContent=(now?'提交成功，謝謝你的分享！':'你已於 '+fmt(state.submittedAt)+' 提交心得。')+'如果之後再修改，請記得再按一次「提交心得」更新內容。';d.hidden=false}
+$('#b-save').onclick=async e=>{const b=e.currentTarget;const okL=saveLocal();
+ if(!HAS){toast(okL?'已暫存在這台裝置':'這個瀏覽器無法暫存，請不要關閉頁面');return}
+ b.disabled=true;const ok=await sync();b.disabled=false;setStatus(statusText());
+ toast(ok?'已暫存，之後用同一台裝置回來可以繼續寫':'已暫存在這台裝置，但沒連上收件系統，稍後會再試')};
+async function submit(force){
+ $('#warn').hidden=true;
+ const miss=[['name','學生姓名'],['dept','所屬系所'],['program','學制'],['headline','一句話總結這次行程']].filter(([k])=>!state[k].trim()).map(x=>x[1]);
+ if(miss.length)return showWarn('請先填寫：'+miss.join('、'),false);
+ if(QLIST.some(q=>state.answers[q.id].photos.some(p=>p.pending)))return showWarn('照片還在上傳中，請稍候再提交。',false);
+ if(!HAS)return showWarn('這個頁面還沒設定收件網址，無法提交。請聯絡承辦人員；你的內容已暫存在這台裝置。',false);
+ if(!force){const bad=QLIST.filter(q=>{const n=cnt(state.answers[q.id].text);return n<MIN||n>MAX});
+  if(bad.length)return showWarn(`以下題目字數不在 ${MIN}–${MAX} 字之間：`+bad.map(q=>`第 ${q.no} 題（${cnt(state.answers[q.id].text)} 字）`).join('、')+'。要直接提交，還是回去修改？',true)}
+ const prev=[state.status,state.submittedAt];state.status='submitted';state.submittedAt=Date.now();
+ const b=$('#b-sub');b.disabled=true;b.textContent='提交中…';
+ while(syncing)await new Promise(r=>setTimeout(r,150));
+ let ok=false;try{await post({action:'save',id:uid,entry:entry()});ok=true}catch(e){}
+ b.disabled=false;
+ if(ok){saveLocal();b.textContent='再次提交（更新內容）';setStatus(statusText());showDone(true);scrollTo(0,0)}
+ else{[state.status,state.submittedAt]=prev;b.textContent='提交心得';showWarn('提交失敗，請確認網路連線後再試一次。你的內容已暫存在這台裝置。',false)}}
+$('#b-sub').onclick=()=>submit(false);$('#b-force').onclick=()=>submit(true);$('#b-back').onclick=()=>{$('#warn').hidden=true};
+
+/* ---------- admin ---------- */
+let adKey='',adminDocs=[],adminOpen=null,adMode='stu',adOnly=false;const openQs=new Set();
+try{adKey=sessionStorage.getItem('ntu-tamu-key')||''}catch(e){}
+async function loadAdmin(){
+ $('#ad-t').innerHTML='<p class="empty">載入中…</p>';
+ try{const r=await fetch(SCRIPT_URL+'?action=list&key='+encodeURIComponent(adKey));const j=await r.json();
+  if(!j.ok){if(j.error==='bad key'){adKey='';try{sessionStorage.removeItem('ntu-tamu-key')}catch(e){}$('#ad-main').hidden=true;$('#ad-lock').hidden=false;$('#ad-err').textContent='密碼不正確，或 Apps Script 裡還沒改管理密碼。';return false}throw 0}
+  adminDocs=j.rows.map(o=>({id:o.id,s:clean(o)}));$('#ad-lock').hidden=true;$('#ad-main').hidden=false;$('#ad-err').textContent='';renderAdminList();return true}
+ catch(e){$('#ad-t').innerHTML='<p class="empty">讀取失敗，請確認網路或收件網址設定後按「重新整理」。</p>';$('#ad-lock').hidden=true;$('#ad-main').hidden=false;return false}}
+$('#ad-login').addEventListener('submit',e=>{e.preventDefault();adKey=$('#ad-key').value.trim();if(!adKey)return;try{sessionStorage.setItem('ntu-tamu-key',adKey)}catch(e){}loadAdmin()});
+$('#b-reload').onclick=loadAdmin;
+$('#ad-mode').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;adMode=b.dataset.mode;$('#ad-mode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderAdminList()};
+$('#ad-only').onchange=e=>{adOnly=e.target.checked;renderAdminList()};
+const tagOf=s=>`<span class="tag ${s.status==='submitted'?'sub':''}">${s.status==='submitted'?'已提交':'暫存中'}</span>`;
+function renderQSummary(rows){
+ const who=s=>`<div class="who">${esc(s.name||'（未填姓名）')}<span>${esc([s.dept,s.program].filter(Boolean).join('・'))}</span>${tagOf(s)}`;
+ const block=(key,no,title,items,meta)=>`<details class="qs" data-k="${key}" ${openQs.has(key)?'open':''}><summary><b>${no}</b><span>${esc(title)}<span class="meta">${meta}</span></span></summary><ul>${items}</ul></details>`;
+ const hl=rows.filter(r=>r.s.headline.trim()).length;
+ let h=block('hl','總結','一句話總結這次行程',rows.map(r=>`<li>${who(r.s)}</div><p class="ex${r.s.headline.trim()?'':' none'}">${esc(r.s.headline.trim()||'（未填）')}</p></li>`).join(''),`已填 ${hl}/${rows.length}`);
+ h+=QLIST.map(q=>{const its=rows.map(r=>({s:r.s,a:r.s.answers[q.id],n:cnt(r.s.answers[q.id].text)})).sort((x,y)=>(y.n>0)-(x.n>0));
+  const done=its.filter(x=>x.n>0),avg=done.length?Math.round(done.reduce((t,x)=>t+x.n,0)/done.length):0;
+  return block(q.id,q.no,q.t,its.map(x=>`<li>${who(x.s)}<span>${x.n} 字${x.a.photos.length?'・照片 '+x.a.photos.length+' 張':''}</span></div>${x.n?`<p class="ex">${esc(x.a.text.trim())}</p>${x.n>90?'<button type="button" class="more" data-more>展開全文</button>':''}`:'<p class="ex none">（未作答）</p>'}</li>`).join(''),`已作答 ${done.length}/${rows.length}${done.length?'・平均 '+avg+' 字':''}`)}).join('');
+ $('#ad-t').innerHTML=h}
+function renderAdminList(){
+ const all=adminDocs.slice().sort((a,b)=>b.s.updatedAt-a.s.updatedAt);
+ const sub=all.filter(r=>r.s.status==='submitted').length;
+ const rows=adOnly?all.filter(r=>r.s.status==='submitted'):all;
+ $('#ad-h').textContent=`收件清單（已提交 ${sub}／暫存中 ${all.length-sub}）`;
+ if(!all.length){$('#ad-t').innerHTML='<p class="empty">還沒有學生開始填寫。學生按下「暫存」或「提交心得」後會出現在這裡。</p>';return}
+ if(!rows.length){$('#ad-t').innerHTML='<p class="empty">目前還沒有人正式提交。</p>';return}
+ if(adMode==='q')return renderQSummary(rows);
+ $('#ad-t').innerHTML=`<table class="stack"><thead><tr><th>姓名</th><th>系所</th><th>學制</th><th>狀態</th><th>總字數</th><th>照片</th><th>最後更新</th><th></th></tr></thead><tbody>${rows.map(r=>{const s=r.s;const w=QLIST.reduce((n,q)=>n+cnt(s.answers[q.id].text),0),ph=QLIST.reduce((n,q)=>n+s.answers[q.id].photos.length,0),done=QLIST.filter(q=>s.answers[q.id].text.trim()).length;
+  return`<tr><td>${esc(s.name||'（未填）')}</td><td>${esc(s.dept)}</td><td>${esc(s.program)}</td><td><span class="tag ${s.status==='submitted'?'sub':''}">${s.status==='submitted'?'已提交':'暫存中 '+done+'/12'}</span></td><td class="n">${w}</td><td class="n">${ph}</td><td class="n">${esc(fmt(s.updatedAt))}</td><td><button type="button" class="btn" data-open="${esc(r.id)}">檢視報導</button></td></tr>`}).join('')}</tbody></table>`}
+$('#ad-t').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?openQs.add(d.dataset.k):openQs.delete(d.dataset.k)}},true);
+$('#ad-t').addEventListener('click',e=>{
+ const m=e.target.closest('[data-more]');if(m){const li=m.closest('li');li.classList.toggle('open');m.textContent=li.classList.contains('open')?'收合':'展開全文';return}
+ const b=e.target.closest('[data-open]');if(!b)return;const r=adminDocs.find(x=>x.id===b.dataset.open);if(!r)return;
+ adminOpen=r;$('#ad-rp').innerHTML=buildReport(r.s,driveSrc);$('#ad-list').hidden=true;$('#ad-one').hidden=false;scrollTo(0,0)});
+$('#b-adback').onclick=()=>{adminOpen=null;$('#ad-one').hidden=true;$('#ad-list').hidden=false};
+$('#b-print').onclick=()=>window.print();
+$('#b-addl').onclick=()=>adminOpen&&downloadReport(adminOpen.s);
+$('#b-csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['姓名','系所','學制','狀態','提交時間','最後更新','一句話總結',...QLIST.map(x=>'第'+x.no+'題'),...QLIST.map(x=>'第'+x.no+'題照片數')];
+ const lines=[head.map(q).join(',')].concat(adminDocs.map(({s})=>[s.name,s.dept,s.program,s.status==='submitted'?'已提交':'暫存中',fmt(s.submittedAt),fmt(s.updatedAt),s.headline,...QLIST.map(x=>s.answers[x.id].text),...QLIST.map(x=>s.answers[x.id].photos.length)].map(q).join(',')));
+ saveFile('NTU-TAMU 交流心得收件.csv','﻿'+lines.join('\r\n'),'text/csv')};
+
+/* ---------- routing & start ---------- */
+function route(){const v=location.hash==='#admin'?'admin':'form';$('.tabs a[data-v=admin]').hidden=v!=='admin';$('#st').hidden=v==='admin';
+ document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(v==='admin'){if(!HAS){$('#ad-err').textContent='請先在 index.html 裡填入 SCRIPT_URL。'}else if(adKey&&!adminDocs.length)loadAdmin()}}
+addEventListener('hashchange',route);
+try{const l=lsGet(LS);if(l)state=clean(JSON.parse(l))}catch(e){}
+fillForm();if(state.status==='submitted'){$('#b-sub').textContent='再次提交（更新內容）';showDone(false)}
+$('#cfg').hidden=HAS;setStatus(state.updatedAt?'已暫存在這台裝置':'');
+if(!lsSet('ntu-tamu-test','1'))setStatus('這個瀏覽器無法暫存');
+route();
+}
+</script>
+</body>
+</html>
