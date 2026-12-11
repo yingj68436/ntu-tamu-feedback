@@ -121,7 +121,7 @@ li.open .ex{display:block}
 <div class="card"><div class="grid">
 <label class="f">學生姓名 <span>*</span><input type="text" data-f="name" id="i-name"></label>
 <label class="f">所屬系所 <span>*</span><input type="text" data-f="dept" id="i-dept" placeholder="例：政治學系"></label>
-<label class="f">學制 <span>*</span><select data-f="program" id="i-program"><option value="">請選擇</option><option>學士班</option><option>碩士班</option><option>博士班</option><option>碩士在職專班</option><option>其他</option></select></label>
+<label class="f">學制 <span>*</span><select data-f="program" id="i-program"><option value="">請選擇</option><option>學士班</option><option>碩士班</option><option>博士班</option><option>其他</option></select></label>
 <label class="f full">用一句話總結這次行程 <span>*</span><input type="text" data-f="headline" id="i-headline" placeholder="例：在德州的十天，讓我從別人的眼中重新認識臺灣"></label>
 </div><p class="hint">打字時內容會自動暫存在這台裝置的瀏覽器裡。請用同一台電腦、同一個瀏覽器回來繼續寫，寫完再按頁面最下方的「提交心得」。</p></div>
 <div class="jump" id="jump"></div>
@@ -289,10 +289,17 @@ let adKey='',adminDocs=[],adminOpen=null,adMode='stu',adOnly=false;const openQs=
 try{adKey=sessionStorage.getItem('ntu-tamu-key')||''}catch(e){}
 async function loadAdmin(){
  $('#ad-t').innerHTML='<p class="empty">載入中…</p>';
- try{const r=await fetch(SCRIPT_URL+'?action=list&key='+encodeURIComponent(adKey));const j=await r.json();
-  if(!j.ok){if(j.error==='bad key'){adKey='';try{sessionStorage.removeItem('ntu-tamu-key')}catch(e){}$('#ad-main').hidden=true;$('#ad-lock').hidden=false;$('#ad-err').textContent='密碼不正確，或 Apps Script 裡還沒改管理密碼。';return false}throw 0}
-  adminDocs=j.rows.map(o=>({id:o.id,s:clean(o)}));$('#ad-lock').hidden=true;$('#ad-main').hidden=false;$('#ad-err').textContent='';renderAdminList();return true}
- catch(e){$('#ad-t').innerHTML='<p class="empty">讀取失敗，請確認網路或收件網址設定後按「重新整理」。</p>';$('#ad-lock').hidden=true;$('#ad-main').hidden=false;return false}}
+ const fail=msg=>{$('#ad-t').innerHTML='<p class="empty">讀取失敗：'+esc(msg)+'</p>';$('#ad-lock').hidden=true;$('#ad-main').hidden=false;return false};
+ const back=msg=>{adKey='';try{sessionStorage.removeItem('ntu-tamu-key')}catch(e){}$('#ad-main').hidden=true;$('#ad-lock').hidden=false;$('#ad-err').textContent=msg;return false};
+ let r,txt;
+ try{r=await fetch(SCRIPT_URL+'?action=list&key='+encodeURIComponent(adKey));txt=await r.text()}
+ catch(e){return fail('連不到後端。請確認 index.html 裡的 SCRIPT_URL 是結尾為 /exec 的網址，而且部署時「誰可以存取」選的是「所有人」。')}
+ let j;try{j=JSON.parse(txt)}catch(e){return fail(/accounts\.google|ServiceLogin|登入/.test(txt)?'後端要求登入 Google。請把部署的「誰可以存取」改成「所有人」，並重新部署新版本。':'後端沒有回傳資料，通常是改了 Apps Script 後沒有「管理部署作業 → 新版本」重新部署。')}
+ if(!j.ok){
+  if(j.error==='bad key')return back('密碼不正確。請輸入 Apps Script 第 6 行 ADMIN_KEY 的內容，改過密碼的話要重新部署新版本。');
+  if(j.error==='key not set')return back('Apps Script 第 6 行的 ADMIN_KEY 還沒改成你自己的密碼，改好後請重新部署新版本。');
+  return fail('後端錯誤：'+j.error)}
+ adminDocs=(j.rows||[]).map(o=>({id:o.id,s:clean(o)}));$('#ad-lock').hidden=true;$('#ad-main').hidden=false;$('#ad-err').textContent='';renderAdminList();return true}
 $('#ad-login').addEventListener('submit',e=>{e.preventDefault();adKey=$('#ad-key').value.trim();if(!adKey)return;try{sessionStorage.setItem('ntu-tamu-key',adKey)}catch(e){}loadAdmin()});
 $('#b-reload').onclick=loadAdmin;
 $('#ad-mode').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;adMode=b.dataset.mode;$('#ad-mode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderAdminList()};
