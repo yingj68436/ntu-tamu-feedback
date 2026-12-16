@@ -131,6 +131,11 @@ li.open .ex{display:block}
 <button type="button" class="btn" id="b-save">暫存</button>
 <span class="hint" style="margin:0">暫存的內容可以之後回來繼續寫，尚未算正式提交。</span>
 </div>
+<div class="actions" style="margin-top:14px">
+<button type="button" class="btn" id="b-clear">清除本機紀錄</button>
+<span class="hint" style="margin:0">使用公用電腦時，提交後請按這個按鈕，清除留在這台電腦上的內容。</span>
+</div>
+<div class="warn" id="clr" hidden><p id="clr-t" style="margin:0"></p><div class="actions" style="margin-top:12px"><button type="button" class="btn pri" id="b-clr-yes">確定清除</button><button type="button" class="btn" id="b-clr-no">取消</button></div></div>
 <div class="warn" id="warn" hidden><p id="warn-t" style="margin:0"></p><div class="actions" style="margin-top:12px"><button type="button" class="btn pri" id="b-force">仍要提交</button><button type="button" class="btn" id="b-back">回去修改</button></div></div>
 </form>
 </div>
@@ -282,6 +287,17 @@ async function submit(force){
  b.disabled=false;
  if(ok){saveLocal();b.textContent='再次提交（更新內容）';setStatus(statusText());showDone(true);scrollTo(0,0)}
  else{[state.status,state.submittedAt]=prev;b.textContent='提交心得';showWarn('提交失敗，請確認網路連線後再試一次。你的內容已暫存在這台裝置。',false)}}
+$('#b-clear').onclick=()=>{$('#warn').hidden=true;
+ $('#clr-t').textContent=state.status==='submitted'
+  ?'清除後，這台電腦上不會再留下你的心得內容和照片說明。你已提交的心得仍會完整保留在收件系統中，不受影響。確定要清除嗎？'
+  :'你還沒有提交心得。清除後，這台電腦上的內容會全部消失，之後無法在這裡接著寫（已暫存到收件系統的版本仍會保留，但你無法再編輯）。確定要清除嗎？';
+ $('#clr').hidden=false;$('#clr').scrollIntoView({block:'center'})};
+$('#b-clr-no').onclick=()=>{$('#clr').hidden=true};
+$('#b-clr-yes').onclick=()=>{clearTimeout(localT);clearTimeout(syncT);
+ try{localStorage.removeItem(LS);localStorage.removeItem(LSID)}catch(e){}
+ uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)).toLowerCase();lsSet(LSID,uid);
+ state=blank();fillForm();$('#clr').hidden=true;$('#done').hidden=true;$('#warn').hidden=true;$('#b-sub').textContent='提交心得';setStatus('');
+ scrollTo(0,0);toast('已清除這台電腦上的紀錄')};
 $('#b-sub').onclick=()=>submit(false);$('#b-force').onclick=()=>submit(true);$('#b-back').onclick=()=>{$('#warn').hidden=true};
 
 /* ---------- admin ---------- */
