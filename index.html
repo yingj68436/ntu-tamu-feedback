@@ -149,8 +149,8 @@ li.open .ex{display:block}
 <div id="ad-main" hidden>
 <div id="ad-list">
 <div class="actions" style="margin:0 0 18px;justify-content:space-between"><h2 style="margin:0;font:700 24px/1.3 'Noto Serif TC',serif" id="ad-h">收件清單</h2><div class="actions" style="margin:0"><button type="button" class="btn" id="b-reload">重新整理</button><button type="button" class="btn" id="b-wordall">全部報導下載 Word</button><button type="button" class="btn" id="b-csv">匯出 CSV</button></div></div>
-<div class="actions" style="margin:0 0 18px"><div class="seg" id="ad-mode" role="group" aria-label="檢視方式"><button type="button" data-mode="stu" class="on">依學生</button><button type="button" data-mode="q">問題摘要</button></div><label class="chk"><input type="checkbox" id="ad-only"> 只看已提交</label></div>
-<div id="ad-t"></div>
+<div class="actions" style="margin:0 0 18px"><div class="seg" id="ad-mode" role="group" aria-label="檢視方式"><button type="button" data-mode="stu" class="on">依學生</button><button type="button" data-mode="q">問題摘要</button></div><label class="chk"><input type="checkbox" id="ad-only"> 只看已提交</label><label class="chk"><input type="checkbox" id="ad-blank"> 顯示空白暫存</label></div>
+<p class="hint" id="ad-bn" style="margin:-6px 0 14px"></p><div id="ad-t"></div>
 </div>
 <div id="ad-one" hidden>
 <div class="actions noprint" style="margin:0 0 26px"><button type="button" class="btn" id="b-adback">← 回收件清單</button><button type="button" class="btn" id="b-print">列印／存成 PDF</button><button type="button" class="btn pri" id="b-word">下載 Word 檔</button><button type="button" class="btn" id="b-addl">下載這篇報導（HTML）</button></div>
@@ -199,7 +199,6 @@ const REPORT_CSS=`.rp{max-width:700px;margin:0 auto;font-family:"Noto Serif TC",
 .rp-sec h2{font:700 13px/1.4 "Noto Sans TC",sans-serif;color:var(--mar);margin:44px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .rp-q h3{font:700 20px/1.5 "Noto Serif TC",serif;margin:22px 0 10px;text-wrap:balance}
 .rp-q p{font-size:17.5px;line-height:1.95;margin:0 0 1em;text-align:justify}
-.rp-sec:first-of-type .rp-q:first-of-type p:first-of-type::first-letter{float:left;font-size:3.3em;line-height:1;margin:.04em .1em 0 0;color:var(--mar);font-weight:900}
 .rp-figs{display:grid;gap:16px;margin:22px 0 28px}
 .rp-figs.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rp-figs.multi figure:last-child:nth-child(odd){grid-column:1/-1}
@@ -226,7 +225,8 @@ function buildReport(s,srcFn){
 function saveFile(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 function downloadReport(s){
  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s.headline||'交流心得')} - ${esc(s.name)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{--ink:#1c1718;--mut:#6b6264;--line:#e5dfe0;--soft:#f7f4f4;--mar:#111111}body{margin:0;background:#fff;padding:40px 20px 60px}${REPORT_CSS}@media print{body{padding:0}}</style></head><body>${buildReport(s,driveSrc)}</body></html>`;
- saveFile(('交流心得報導 '+(s.name||'未具名')).replace(/[\\/:*?"<>|#&']/g,'').trim()+'.html',html,'text/html')}
+ saveFile(fileBase(s)+'.html',html,'text/html')}
+function fileBase(s){return String(s.name||'').replace(/[\\/:*?"<>|#&'\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim()||'未具名'}
 
 /* ---------- student form ---------- */
 let state=blank(),uid=lsGet(LSID),syncing=false,syncAgain=false,syncT=0,localT=0,canLocal=true;
@@ -242,7 +242,8 @@ function saveLocal(){canLocal=lsSet(LS,JSON.stringify(entry()));return canLocal}
 function statusText(){return(state.status==='submitted'?'已提交・':'')+'已暫存 '+hm()}
 function changed(){clearTimeout(localT);localT=setTimeout(()=>{setStatus(saveLocal()?statusText():'這個瀏覽器無法暫存')},600);
  if(HAS){clearTimeout(syncT);syncT=setTimeout(()=>sync(),20000)}}
-async function sync(){if(!HAS)return false;if(syncing){syncAgain=true;return false}clearTimeout(syncT);syncing=true;let ok=false;
+function isBlank(x){return !String(x.name||'').trim()&&!String(x.headline||'').trim()&&QLIST.every(q=>!String(x.answers[q.id].text||'').trim()&&!x.answers[q.id].photos.length)}
+async function sync(){if(!HAS)return false;if(isBlank(state))return true;if(syncing){syncAgain=true;return false}clearTimeout(syncT);syncing=true;let ok=false;
  try{await post({action:'save',id:uid,entry:entry()});ok=true}catch(e){}
  syncing=false;if(syncAgain){syncAgain=false;return sync()}return ok}
 async function shrinkB64(f){const bm=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
@@ -301,7 +302,7 @@ $('#b-clr-yes').onclick=()=>{clearTimeout(localT);clearTimeout(syncT);
 $('#b-sub').onclick=()=>submit(false);$('#b-force').onclick=()=>submit(true);$('#b-back').onclick=()=>{$('#warn').hidden=true};
 
 /* ---------- admin ---------- */
-let adKey='',adminDocs=[],adminOpen=null,adMode='stu',adOnly=false;const openQs=new Set();
+let adKey='',adminDocs=[],adminOpen=null,adMode='stu',adOnly=false,adBlank=false;const openQs=new Set();
 try{adKey=sessionStorage.getItem('ntu-tamu-key')||''}catch(e){}
 async function loadAdmin(){
  $('#ad-t').innerHTML='<p class="empty">載入中…</p>';
@@ -320,6 +321,7 @@ $('#ad-login').addEventListener('submit',e=>{e.preventDefault();adKey=$('#ad-key
 $('#b-reload').onclick=loadAdmin;
 $('#ad-mode').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;adMode=b.dataset.mode;$('#ad-mode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderAdminList()};
 $('#ad-only').onchange=e=>{adOnly=e.target.checked;renderAdminList()};
+$('#ad-blank').onchange=e=>{adBlank=e.target.checked;renderAdminList()};
 const tagOf=s=>`<span class="tag ${s.status==='submitted'?'sub':''}">${s.status==='submitted'?'已提交':'暫存中'}</span>`;
 function renderQSummary(rows){
  const who=s=>`<div class="who">${esc(s.name||'（未填姓名）')}<span>${esc([s.dept,s.program].filter(Boolean).join('・'))}</span>${tagOf(s)}`;
@@ -331,10 +333,13 @@ function renderQSummary(rows){
   return block(q.id,q.no,q.t,its.map(x=>`<li>${who(x.s)}<span>${x.n} 字${x.a.photos.length?'・照片 '+x.a.photos.length+' 張':''}</span></div>${x.n?`<p class="ex">${esc(x.a.text.trim())}</p>${x.n>90?'<button type="button" class="more" data-more>展開全文</button>':''}`:'<p class="ex none">（未作答）</p>'}</li>`).join(''),`已作答 ${done.length}/${rows.length}${done.length?'・平均 '+avg+' 字':''}`)}).join('');
  $('#ad-t').innerHTML=h}
 function renderAdminList(){
- const all=adminDocs.slice().sort((a,b)=>b.s.updatedAt-a.s.updatedAt);
+ const every=adminDocs.slice().sort((a,b)=>b.s.updatedAt-a.s.updatedAt);
+ const blanks=every.filter(r=>r.s.status!=='submitted'&&isBlank(r.s)).length;
+ const all=adBlank?every:every.filter(r=>r.s.status==='submitted'||!isBlank(r.s));
  const sub=all.filter(r=>r.s.status==='submitted').length;
  const rows=adOnly?all.filter(r=>r.s.status==='submitted'):all;
  $('#ad-h').textContent=`收件清單（已提交 ${sub}／暫存中 ${all.length-sub}）`;
+ $('#ad-bn').textContent=blanks&&!adBlank?`另有 ${blanks} 筆空白暫存（沒有姓名也沒有內容，通常是打開頁面後沒有填寫）已隱藏。`:'';
  if(!all.length){$('#ad-t').innerHTML='<p class="empty">還沒有學生開始填寫。學生按下「暫存」或「提交心得」後會出現在這裡。</p>';return}
  if(!rows.length){$('#ad-t').innerHTML='<p class="empty">目前還沒有人正式提交。</p>';return}
  if(adMode==='q')return renderQSummary(rows);
@@ -346,7 +351,7 @@ $('#ad-t').addEventListener('click',e=>{
  const b=e.target.closest('[data-open]');if(!b)return;const r=adminDocs.find(x=>x.id===b.dataset.open);if(!r)return;
  adminOpen=r;$('#ad-rp').innerHTML=buildReport(r.s,driveSrc);$('#ad-list').hidden=true;$('#ad-one').hidden=false;scrollTo(0,0)});
 $('#b-adback').onclick=()=>{adminOpen=null;$('#ad-one').hidden=true;$('#ad-list').hidden=false};
-$('#b-print').onclick=()=>window.print();
+$('#b-print').onclick=()=>{if(!adminOpen)return;const t=document.title;document.title=fileBase(adminOpen.s);const back=()=>{document.title=t;removeEventListener('afterprint',back)};addEventListener('afterprint',back);window.print();setTimeout(back,60000)};
 $('#b-addl').onclick=()=>adminOpen&&downloadReport(adminOpen.s);
 /* ---------- Word (.docx) export ---------- */
 let zipLib=null;
@@ -361,9 +366,9 @@ async function fetchImg(id){
  if(!r.ok)throw 0;const blob=await r.blob();let w=4,h=3;
  try{const bm=await createImageBitmap(blob);w=bm.width;h=bm.height}catch(e){}
  return{buf:await blob.arrayBuffer(),w,h,ext:/png/.test(blob.type)?'png':'jpeg'}}
-async function reportXml(s,media,progress){
+async function reportXml(s,media,progress,first){
  const parts=[];
- parts.push(wPara(wRun('NTU × TAMU 出訪交流特刊','<w:color w:val="5F5F5F"/><w:sz w:val="20"/>'),''));
+ parts.push(wPara(wRun('NTU × TAMU 出訪交流特刊','<w:color w:val="5F5F5F"/><w:sz w:val="20"/>'),'',first?'':'<w:pageBreakBefore/>'));
  parts.push(wPara(wRun(s.headline.trim()||'NTU–TAMU 出訪交流心得'),'Title'));
  parts.push(wPara(wRun([s.name&&('文／'+s.name),s.dept,s.program].filter(Boolean).join('　|　'),'<w:color w:val="5F5F5F"/>'),''));
  for(const sec of SECTIONS){
@@ -375,8 +380,8 @@ async function reportXml(s,media,progress){
    for(const p of a.photos){
     progress&&progress();
     try{const im=await fetchImg(p.id);const n=media.length+1,rid='rIdImg'+n;media.push({name:'image'+n+'.'+im.ext,buf:im.buf,rid,ext:im.ext});
-     const cx=4320000,cy=Math.round(cx*im.h/im.w);const maxCy=3780000;const k=cy>maxCy?maxCy/cy:1;const W=Math.round(cx*k),H=Math.round(cy*k);
-     parts.push(`<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${W}" cy="${H}"/><wp:docPr id="${n}" name="照片${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="照片${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`)}
+     const cx=4320000,cy=Math.round(cx*im.h/im.w);const maxCy=3060000;const k=cy>maxCy?maxCy/cy:1;const W=Math.round(cx*k),H=Math.round(cy*k);
+     parts.push(`<w:p><w:pPr>${p.cap.trim()?'<w:keepNext/>':''}<w:jc w:val="center"/><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${W}" cy="${H}"/><wp:docPr id="${n}" name="照片${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="照片${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`)}
     catch(e){parts.push(wPara(wRun('（照片無法載入）','<w:color w:val="9B4600"/>'),'Caption'))}
     if(p.cap.trim())parts.push(wPara(wRun(p.cap),'Caption'))}}}
  parts.push(wPara(wRun(s.submittedAt?'提交時間：'+fmt(s.submittedAt):'尚未提交（暫存中）','<w:color w:val="5F5F5F"/><w:sz w:val="18"/>'),'',`<w:spacing w:before="400"/>`));
@@ -385,10 +390,10 @@ async function buildDocx(list,btn){
  const old=btn.textContent;btn.disabled=true;let done=0;const total=list.reduce((n,s)=>n+QLIST.reduce((m,q)=>m+s.answers[q.id].photos.length,0),0);
  const tick=()=>{done++;btn.textContent='整理照片 '+done+'/'+total+'…'};btn.textContent='準備中…';
  try{const JSZip=await loadZip();const media=[];const bodies=[];
-  for(const s of list)bodies.push(await reportXml(s,media,tick));
+  for(const s of list)bodies.push(await reportXml(s,media,tick,!bodies.length));
   const font='<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft JhengHei" w:cs="Calibri"/>';
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>${font}<w:sz w:val="24"/><w:lang w:val="en-US" w:eastAsia="zh-TW"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="360" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="120" w:after="200"/><w:jc w:val="left"/></w:pPr><w:rPr><w:b/><w:sz w:val="44"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:pBdr><w:top w:val="single" w:sz="6" w:space="6" w:color="111111"/></w:pBdr><w:spacing w:before="480" w:after="120"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="120"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="240"/><w:jc w:val="center"/></w:pPr><w:rPr><w:color w:val="5F5F5F"/><w:sz w:val="20"/></w:rPr></w:style></w:styles>`;
-  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${bodies.join(PAGE_BREAK)}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${bodies.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${media.map(m=>`<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join('')}</Relationships>`;
   const z=new JSZip();
   z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
@@ -396,7 +401,7 @@ async function buildDocx(list,btn){
   z.file('word/document.xml',doc);z.file('word/styles.xml',styles);z.file('word/_rels/document.xml.rels',rels);
   media.forEach(m=>z.file('word/media/'+m.name,m.buf));
   const blob=await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
-  const name=list.length===1?('交流心得報導 '+(list[0].name||'未具名')).replace(/[\\/:*?"<>|#&']/g,'').trim()+'.docx':'NTU-TAMU 交流心得報導（全部）.docx';
+  const name=list.length===1?fileBase(list[0])+'.docx':'NTU-TAMU 交流心得報導（全部）.docx';
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
   toast('Word 檔已下載')}
  catch(e){toast('Word 檔產生失敗，請確認網路連線後再試一次')}
@@ -406,7 +411,7 @@ $('#b-wordall').onclick=e=>{const list=adminDocs.filter(r=>r.s.status==='submitt
 
 $('#b-csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const head=['姓名','系所','學制','狀態','提交時間','最後更新','一句話總結',...QLIST.map(x=>'第'+x.no+'題'),...QLIST.map(x=>'第'+x.no+'題照片數')];
- const lines=[head.map(q).join(',')].concat(adminDocs.map(({s})=>[s.name,s.dept,s.program,s.status==='submitted'?'已提交':'暫存中',fmt(s.submittedAt),fmt(s.updatedAt),s.headline,...QLIST.map(x=>s.answers[x.id].text),...QLIST.map(x=>s.answers[x.id].photos.length)].map(q).join(',')));
+ const lines=[head.map(q).join(',')].concat(adminDocs.filter(({s})=>s.status==='submitted'||!isBlank(s)).map(({s})=>[s.name,s.dept,s.program,s.status==='submitted'?'已提交':'暫存中',fmt(s.submittedAt),fmt(s.updatedAt),s.headline,...QLIST.map(x=>s.answers[x.id].text),...QLIST.map(x=>s.answers[x.id].photos.length)].map(q).join(',')));
  saveFile('NTU-TAMU 交流心得收件.csv','﻿'+lines.join('\r\n'),'text/csv')};
 
 /* ---------- routing & start ---------- */
