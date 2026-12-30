@@ -99,7 +99,8 @@ li.open .ex{display:block}
 <style>
 .lock{max-width:420px;margin:40px auto}
 .lock input{margin-bottom:12px}
-@media print{.mast,.tabs,.noprint,#ad-list,.toast{display:none!important}main{padding:0}body{background:#fff;color:#000}.rp{max-width:none}}
+.pt{width:100%;border-collapse:collapse}.pt td{padding:0;border:0}.pt .ps{height:0}
+@media print{@page{size:A4;margin:0}.mast,.tabs,.noprint,#ad-list,.toast,.banner,.rp-kick,.rp-end{display:none!important}main{padding:0 18mm}.col{max-width:none}body{background:#fff;color:#000}.rp{max-width:none}.rp-mast{border-top:0;padding-top:0}.pt .ps{height:16mm}}
 </style>
 </head>
 <body>
@@ -211,6 +212,7 @@ const REPORT_CSS=`.rp{max-width:700px;margin:0 auto;font-family:"Noto Serif TC",
 @media(max-width:600px){.rp-figs.multi{grid-template-columns:minmax(0,1fr)}.rp-figs.multi img{aspect-ratio:auto}}`;
 {const st=document.createElement('style');st.textContent=REPORT_CSS;document.head.appendChild(st)}
 const driveSrc=p=>p.local||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1600');
+const printWrap=h=>`<table class="pt"><thead><tr><td><div class="ps"></div></td></tr></thead><tbody><tr><td>${h}</td></tr></tbody><tfoot><tr><td><div class="ps"></div></td></tr></tfoot></table>`;
 function buildReport(s,srcFn){
  const head=s.headline.trim()||'NTU–TAMU 出訪交流心得';
  const by=[s.name&&`文／<b>${esc(s.name)}</b>`,esc(s.dept),esc(s.program)].filter(Boolean).join('　|　');
@@ -224,7 +226,7 @@ function buildReport(s,srcFn){
  return`<article class="rp"><header class="rp-mast"><div class="rp-kick">NTU × TAMU 出訪交流特刊</div><h1>${esc(head)}</h1><p class="rp-by">${by||'（未填寫姓名）'}</p></header>${secs||'<p>還沒有內容。</p>'}<p class="rp-end">${s.submittedAt?'提交時間：'+esc(fmt(s.submittedAt)):'尚未提交（暫存中）'}</p></article>`}
 function saveFile(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 function downloadReport(s){
- const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(s.headline||'交流心得')} - ${esc(s.name)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{--ink:#1c1718;--mut:#6b6264;--line:#e5dfe0;--soft:#f7f4f4;--mar:#111111}body{margin:0;background:#fff;padding:40px 20px 60px}${REPORT_CSS}@media print{body{padding:0}}</style></head><body>${buildReport(s,driveSrc)}</body></html>`;
+ const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fileBase(s))}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{--ink:#1c1718;--mut:#6b6264;--line:#e5dfe0;--soft:#f7f4f4;--mar:#111111}body{margin:0;background:#fff;padding:40px 20px 60px}${REPORT_CSS}.pt{width:100%;border-collapse:collapse}.pt td{padding:0;border:0}.pt .ps{height:0}@media print{@page{size:A4;margin:0}body{padding:0 18mm}.rp-kick,.rp-end{display:none}.rp-mast{border-top:0;padding-top:0}.pt .ps{height:16mm}}</style></head><body>${printWrap(buildReport(s,driveSrc))}</body></html>`;
  saveFile(fileBase(s)+'.html',html,'text/html')}
 function fileBase(s){return String(s.name||'').replace(/[\\/:*?"<>|#&'\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim()||'未具名'}
 
@@ -349,7 +351,7 @@ $('#ad-t').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.datase
 $('#ad-t').addEventListener('click',e=>{
  const m=e.target.closest('[data-more]');if(m){const li=m.closest('li');li.classList.toggle('open');m.textContent=li.classList.contains('open')?'收合':'展開全文';return}
  const b=e.target.closest('[data-open]');if(!b)return;const r=adminDocs.find(x=>x.id===b.dataset.open);if(!r)return;
- adminOpen=r;$('#ad-rp').innerHTML=buildReport(r.s,driveSrc);$('#ad-list').hidden=true;$('#ad-one').hidden=false;scrollTo(0,0)});
+ adminOpen=r;$('#ad-rp').innerHTML=printWrap(buildReport(r.s,driveSrc));$('#ad-list').hidden=true;$('#ad-one').hidden=false;scrollTo(0,0)});
 $('#b-adback').onclick=()=>{adminOpen=null;$('#ad-one').hidden=true;$('#ad-list').hidden=false};
 $('#b-print').onclick=()=>{if(!adminOpen)return;const t=document.title;document.title=fileBase(adminOpen.s);const back=()=>{document.title=t;removeEventListener('afterprint',back)};addEventListener('afterprint',back);window.print();setTimeout(back,60000)};
 $('#b-addl').onclick=()=>adminOpen&&downloadReport(adminOpen.s);
